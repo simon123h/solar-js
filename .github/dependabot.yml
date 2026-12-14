@@ -13,12 +13,16 @@ updates:
       - "dependencies"
       - "npm"
     groups:
-      npm-minor-patch:
+      eslint:
+        patterns:
+          - "eslint"
+          - "@eslint/*"
+          - "eslint-*"
+          - "typescript-eslint"
+          - "@typescript-eslint/*"
+      npm-all:
         patterns:
           - "*"
-        update-types:
-          - "minor"
-          - "patch"
 
   # Maintain GitHub Actions dependencies
   - package-ecosystem: "github-actions"
@@ -33,9 +37,6 @@ updates:
       - "dependencies"
       - "github-actions"
     groups:
-      actions-minor-patch:
+      actions:
         patterns:
           - "*"
-        update-types:
-          - "minor"
-          - "patch"
