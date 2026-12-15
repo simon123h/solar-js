@@ -1,4 +1,4 @@
-import { DEFAULT_GALAXY_SETTINGS, GalaxySettings, LEGACY_GALAXY_UNIVERSES, normalize_galaxy_settings } from "../scenarios/galaxy-collision";
+import { GALAXY_PRESETS, GalaxySettings, LEGACY_GALAXY_UNIVERSES, normalize_galaxy_settings } from "../scenarios/galaxy-collision";
 import { DEFAULT_SOLAR_SETTINGS, SolarSystemSettings, normalize_solar_settings } from "../scenarios/solar-system";
 import { DEFAULT_N_BODY_SETTINGS, NBodySettings, normalize_n_body_settings } from "../scenarios/n-body";
 import { DEFAULT_COSMIC_WEB_SETTINGS, CosmicWebSettings, normalize_cosmic_web_settings } from "../scenarios/cosmic-web";
@@ -22,9 +22,9 @@ export interface Settings {
 
 /** The settings to start with, before anything has been saved. */
 export const DEFAULT_SETTINGS: Settings = {
-  universe: "solar-system",
+  universe: "galaxy-collision",
   speed: 1,
-  galaxy: DEFAULT_GALAXY_SETTINGS,
+  galaxy: GALAXY_PRESETS[2].settings,
   solar: DEFAULT_SOLAR_SETTINGS,
   nbody: DEFAULT_N_BODY_SETTINGS,
   cosmic: DEFAULT_COSMIC_WEB_SETTINGS,
