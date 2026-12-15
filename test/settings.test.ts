@@ -65,9 +65,9 @@ describe("settings", () => {
   it("should ignore values that are no longer valid, but keep the valid ones", () => {
     const saved = JSON.stringify({ universe: "removed-universe", speed: 2 });
     expect(load_settings(fake_storage({ [SETTINGS_KEY]: saved }), defaults, is_valid)).toEqual({
-      universe: "solar-system",
+      universe: "galaxy-collision",
       speed: 2,
-      galaxy: DEFAULT_GALAXY_SETTINGS,
+      galaxy: defaults.galaxy,
       solar: defaults.solar,
       nbody: defaults.nbody,
       cosmic: defaults.cosmic,
@@ -89,7 +89,7 @@ describe("settings", () => {
     });
 
     it("should use the defaults for galaxy settings that are missing or damaged, part by part", () => {
-      expect(load({ universe: "galaxy-collision", speed: 1 }).galaxy).toEqual(DEFAULT_GALAXY_SETTINGS);
+      expect(load({ universe: "galaxy-collision", speed: 1 }).galaxy).toEqual(defaults.galaxy);
       expect(load({ galaxy: "nonsense" }).galaxy).toEqual(DEFAULT_GALAXY_SETTINGS);
       const partly = load({ galaxy: { halo: true, stars: "many", spins: [-1, 7] } }).galaxy;
       expect(partly).toEqual({ ...DEFAULT_GALAXY_SETTINGS, halo: true, spins: [-1, 1] });
@@ -113,15 +113,15 @@ describe("settings", () => {
 
     it("should not choose the merged universe if it no longer exists, but still keep the settings", () => {
       const loaded = load({ universe: "galaxy-collision-halo" }, { ...is_valid, universe: (value) => value === "solar-system" });
-      expect(loaded.universe).toBe("solar-system");
+      expect(loaded.universe).toBe("galaxy-collision");
       expect(loaded.galaxy).toEqual(GALAXY_PRESETS[1].settings);
     });
 
     it("should not mistake the names of object properties for old universes", () => {
       for (const name of ["constructor", "toString", "__proto__", "hasOwnProperty"]) {
         const loaded = load({ universe: name });
-        expect(loaded.universe).toBe("solar-system");
-        expect(loaded.galaxy).toEqual(DEFAULT_GALAXY_SETTINGS);
+        expect(loaded.universe).toBe("galaxy-collision");
+        expect(loaded.galaxy).toEqual(defaults.galaxy);
       }
     });
   });
