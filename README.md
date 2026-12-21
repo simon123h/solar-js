@@ -1,5 +1,7 @@
 # Solar-JS: N-body solar system simulation written in JavaScript
 
+[![CI](https://github.com/simon123h/solar-js/actions/workflows/ci.yml/badge.svg)](https://github.com/simon123h/solar-js/actions/workflows/ci.yml)
+
 ![Solar System Simulation](docs/img/solar-system.gif)
 
 ![Galaxy Collision Simulation](docs/img/galaxy-collision.gif)
