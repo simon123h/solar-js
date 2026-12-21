@@ -13,13 +13,6 @@ updates:
       - "dependencies"
       - "npm"
     groups:
-      eslint:
-        patterns:
-          - "eslint"
-          - "@eslint/*"
-          - "eslint-*"
-          - "typescript-eslint"
-          - "@typescript-eslint/*"
       npm-all:
         patterns:
           - "*"
